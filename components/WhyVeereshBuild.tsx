@@ -1,112 +1,150 @@
 "use client";
 
-import { Code2, Lock, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { Check, Code2, Lock, ShieldCheck, X } from "lucide-react";
+import { trackEvent } from "../lib/analytics";
 
 const pillars = [
   {
-    icon: <ShieldCheck className="w-7 h-7 text-[#e25822]" />,
-    label: "Zero Dev Offloading",
+    icon: ShieldCheck,
+    title: "Principal-Led Engineering",
     description:
-      "Direct collaboration with lead engineers who architect, review, and push every commit. No handoffs to junior contractors, no knowledge gaps, no surprises.",
-    stat: "100%",
-    statLabel: "Lead-engineer built",
+      "You collaborate directly with the founder and principal engineer designing your database schema, API boundaries, and frontend—without account-manager handoffs.",
   },
   {
-    icon: <Lock className="w-7 h-7 text-[#e25822]" />,
-    label: "Fixed-Price, Zero Bloat",
+    icon: Lock,
+    title: "Clear Scope & Honest Timelines",
     description:
-      "Scope and pricing locked upfront before a single line of code is written. No hourly billing, no scope creep, no hidden agency overhead eating your budget.",
-    stat: "0",
-    statLabel: "Surprise invoices",
+      "Whether a fixed-scope MVP sprint (~21 days) or milestone-based custom ERP, scope boundaries and deliverables are defined upfront before implementation.",
   },
   {
-    icon: <Code2 className="w-7 h-7 text-[#e25822]" />,
-    label: "Clean Code & Ownership",
+    icon: Code2,
+    title: "Full Code & IP Ownership",
     description:
-      "Modular, documented codebases with zero proprietary lock-in. Handed off production-ready so your future in-house team can build on top immediately.",
-    stat: "100%",
-    statLabel: "Code ownership — yours",
+      "Clean, typed repositories with environment documentation, automated checks, and zero proprietary lock-in so your internal team can extend the platform seamlessly.",
+  },
+];
+
+const comparisons = [
+  {
+    aspect: "Architecture & Business Alignment",
+    studio:
+      "Schema, APIs, and UX are designed around real operational workflows, conversion clarity, and maintainability.",
+    typical:
+      "Generic templates or bloated microservices added without solving the core business bottleneck.",
+  },
+  {
+    aspect: "Communication & Accountability",
+    studio:
+      "Direct access to the engineer writing and reviewing production commits, with milestone demos.",
+    typical:
+      "Layered account managers translating requirements across junior contractors.",
+  },
+  {
+    aspect: "Security & Production Readiness",
+    studio:
+      "Validation, RBAC/auth boundaries, error handling, SEO metadata, and deployment readiness built in from day one.",
+    typical:
+      "Hardcoded placeholders, unvalidated forms, and missing operational safeguards left for later.",
   },
 ];
 
 export default function WhyVeereshBuild() {
   return (
     <section
-      id="why-us"
-      className="py-24 px-6 bg-black relative border-t border-white/5 overflow-hidden"
+      id="why-veereshbuild"
+      className="py-24 px-6 bg-[#060606] relative border-b border-white/10"
     >
-      {/* Ambient glow */}
-      <div className="absolute right-0 top-1/4 w-[500px] h-[500px] rounded-full bg-[#e25822]/4 blur-[140px] pointer-events-none" />
-      <div className="absolute left-0 bottom-1/4 w-[400px] h-[400px] rounded-full bg-[#e25822]/3 blur-[120px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Header */}
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
         <div className="flex flex-col items-center text-center gap-4 mb-16">
-          <span className="text-xs uppercase tracking-[0.2em] font-extrabold text-[#e25822]">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#ff9466]">
             Why VeereshBuild
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold font-machina tracking-tight text-white max-w-3xl leading-tight">
-            We Build Different.{" "}
-            <span className="text-[#e25822]">Here&apos;s Exactly How.</span>
+          <h2 className="text-3xl md:text-5xl font-bold font-machina tracking-tight text-white max-w-3xl leading-tight">
+            Why Founders &amp; Teams{" "}
+            <span className="text-primary">Partner With Us</span>
           </h2>
-          <p className="text-[#a1a1aa] font-manrope text-base md:text-lg max-w-xl leading-relaxed">
-            Three non-negotiable commitments that separate a focused product engineering studio from an average agency.
+          <p className="text-zinc-300 text-base md:text-lg max-w-2xl leading-relaxed">
+            Focused product engineering combining architectural rigor, transparent scoping, and direct founder accountability.
           </p>
         </div>
 
-        {/* 3-Column Contrast Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="group relative flex flex-col gap-6 p-8 rounded-2xl border border-white/8 bg-white/[0.02] hover:border-[#e25822]/35 hover:bg-[#e25822]/[0.03] transition-all duration-400"
-            >
-              {/* Corner accent on hover */}
-              <div className="absolute top-0 left-0 w-12 h-12 border-t border-l border-[#e25822]/0 group-hover:border-[#e25822]/50 rounded-tl-2xl transition-all duration-400" />
-              <div className="absolute bottom-0 right-0 w-12 h-12 border-b border-r border-[#e25822]/0 group-hover:border-[#e25822]/50 rounded-br-2xl transition-all duration-400" />
-
-              {/* Icon */}
-              <div className="w-14 h-14 rounded-xl bg-[#e25822]/10 border border-[#e25822]/20 flex items-center justify-center group-hover:bg-[#e25822]/15 transition-colors duration-300">
-                {pillar.icon}
+        {/* Three Studio Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="flex flex-col gap-5 p-7 rounded-2xl border border-white/10 bg-[#0d0d0d]"
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
+                  <Icon className="w-6 h-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-zinc-300 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
               </div>
+            );
+          })}
+        </div>
 
-              {/* Label */}
-              <div>
-                <h3 className="text-xl font-bold text-white tracking-tight mb-3">
-                  {pillar.label}
+        {/* Studio vs Typical Agency Comparison */}
+        <div className="grid grid-cols-1 gap-4 mb-12">
+          {comparisons.map((row) => (
+            <div
+              key={row.aspect}
+              className="p-6 rounded-2xl bg-[#0b0b0b] border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+            >
+              <div className="lg:col-span-3">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                  {row.aspect}
                 </h3>
-                <p className="text-[#a1a1aa] font-manrope text-sm leading-relaxed">
-                  {pillar.description}
+              </div>
+              <div className="lg:col-span-5 flex items-start gap-2.5 bg-emerald-500/[0.07] border border-emerald-500/20 p-4 rounded-xl">
+                <Check
+                  className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                  {row.studio}
                 </p>
               </div>
-
-              {/* Stat Pill */}
-              <div className="mt-auto pt-4 border-t border-white/5">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold text-[#e25822] font-machina">
-                    {pillar.stat}
-                  </span>
-                  <span className="text-xs text-[#555] font-semibold uppercase tracking-wider">
-                    {pillar.statLabel}
-                  </span>
-                </div>
+              <div className="lg:col-span-4 flex items-start gap-2.5 bg-red-500/[0.06] border border-red-500/20 p-4 rounded-xl">
+                <X
+                  className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                  {row.typical}
+                </p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom CTA strip */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="text-[#a1a1aa] text-sm font-manrope">
-            Ready to stop paying for agency bloat?
+        {/* Bottom CTA */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+          <p className="text-zinc-300 text-sm">
+            Looking for an engineering partner to scope and build your next product?
           </p>
-          <a
-            href="#contact"
-            id="why-us-cta"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#e25822] hover:bg-[#c94b1c] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-[#e25822]/20"
+          <Link
+            href="/#contact"
+            onClick={() =>
+              trackEvent("discovery_call_cta_click", {
+                location: "why_veereshbuild",
+              })
+            }
+            className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors"
           >
-            Book Architecture Call →
-          </a>
+            Request a Discovery Call →
+          </Link>
         </div>
       </div>
     </section>
